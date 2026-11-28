@@ -5,25 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Realistic Goal Planner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
 <style>
 /* VOICE everyday, encouraging but honest: a coach who asks before advising
    IDEA a route planner: pick a destination, answer the coach, get your route with stations and an arrival date
    PICTURE three big destination fields on the start screen; on the plan, the route bar with phase stations and ETA
-   COLOUR white ground with lilac panels; health violet, money deep purple, skills orchid as full colour fields
-   TYPE Sora display + Inter text
+   COLOUR warm white ground, lilac bands, plum ink, apricot accent; health violet, money deep purple, skills orchid as full colour fields
+   TYPE Fraunces display + Nunito Sans text
    LAYOUT start: question title then 3 tall colour cards; quiz: one calm column; plan: headline + ETA band, route, then grids */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#130e1c);--ink:light-dark(#1b1328,#efe9fb);--mute:light-dark(#6b5f80,#a99cc0);--line:light-dark(#e8dffa,#2d2440);--panel:light-dark(#f6f1ff,#1d1629);
+:root{color-scheme:light dark;--bg:light-dark(#fffcfa,#150f1d);--ink:light-dark(#2a1c3b,#f1eafb);--mute:light-dark(#6e6180,#ab9ec2);--line:light-dark(#ece3f6,#2e2541);--panel:light-dark(#f8f3fd,#1e172b);--lilac:light-dark(#f1e8fd,#22193a);
+--plum:light-dark(#6b2fa8,#9a6bea);--sun:light-dark(#f2a06b,#f4ad80);
 --health:light-dark(#7c3aed,#7c4dff);--money:light-dark(#4c1d95,#6a3fc9);--skills:light-dark(#9b4dca,#a35bd6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;letter-spacing:-.02em;margin:0}
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1120px;margin:0 auto}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
-.brand{font:700 18px Sora,sans-serif;background:none;border:0;color:inherit;cursor:pointer;padding:0;min-height:44px}
+.brand{font:700 18px Fraunces,serif;background:none;border:0;color:inherit;cursor:pointer;padding:0;min-height:44px}
 button{font:inherit;color:inherit;cursor:pointer}
 .btn{border:1px solid var(--line);background:var(--bg);border-radius:12px;min-height:46px;padding:0 18px;font-weight:500}
 .btn:hover{border-color:var(--ink)}
@@ -44,7 +45,7 @@ h1.q{font-size:clamp(34px,6vw,60px);max-width:14ch;text-wrap:balance}
 .crumbs button{background:none;border:0;color:var(--c);padding:6px 0;font-weight:600;min-height:36px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:22px}
 .tile{border:1px solid var(--line);border-left:6px solid var(--c);border-radius:16px;background:var(--panel);padding:18px;text-align:left;min-height:120px;display:flex;flex-direction:column;gap:6px}
-.tile b{font:600 20px Sora,sans-serif}
+.tile b{font:600 20px Fraunces,serif}
 .tile span{color:var(--mute);font-size:15px}
 .tile:hover{border-color:var(--c)}
 .tile.other{border-style:dashed;border-left-style:solid;background:var(--bg)}
@@ -58,7 +59,7 @@ h1.q{font-size:clamp(34px,6vw,60px);max-width:14ch;text-wrap:balance}
 .opts{display:grid;gap:10px}
 .opt{border:1px solid var(--line);border-radius:14px;background:var(--bg);min-height:54px;text-align:left;padding:12px 16px;font-size:17px}
 .opt[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--bg));font-weight:600}
-input.in,textarea.in{width:100%;font:18px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:14px;padding:14px 16px}
+input.in,textarea.in{width:100%;font:18px "Nunito Sans",sans-serif;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:14px;padding:14px 16px}
 textarea.in{min-height:120px;resize:vertical}
 .numrow{display:flex;gap:10px;align-items:center}
 .numrow span{color:var(--mute);white-space:nowrap}
@@ -76,6 +77,8 @@ textarea.in{min-height:120px;resize:vertical}
 .ch[aria-pressed=true]{border-color:var(--c);background:var(--c);color:#fff;font-weight:600}
 .scale .ch{padding:0;border-radius:10px}
 .quiz input.in{font-size:17px;padding:12px 14px}
+.quiz input[type=number].in{max-width:14em}
+.quiz .numrow{justify-content:flex-start}
 .loading{text-align:center;padding:60px 0}
 .loading h2{font-size:28px;margin-bottom:10px}
 .spin{width:54px;height:54px;border-radius:50%;border:5px solid var(--line);border-top-color:var(--c);margin:0 auto 22px;animation:sp 1s linear infinite}
@@ -88,7 +91,7 @@ textarea.in{min-height:120px;resize:vertical}
 .hero p{color:rgba(255,255,255,.9);margin:12px 0 0;max-width:40em}
 .eta{background:rgba(0,0,0,.16);border-radius:18px;padding:18px 20px}
 .eta small{display:block;font-size:14px;color:rgba(255,255,255,.85)}
-.eta b{display:block;font:700 clamp(28px,4vw,40px)/1.1 Sora,sans-serif;margin:4px 0}
+.eta b{display:block;font:700 clamp(28px,4vw,40px)/1.1 Fraunces,serif;margin:4px 0}
 .route{margin-top:26px}
 .rbar{display:flex;gap:4px;height:22px}
 .rbar i{border-radius:6px;background:rgba(255,255,255,.35)}
@@ -104,7 +107,7 @@ textarea.in{min-height:120px;resize:vertical}
 .daily .card{border-top:5px solid var(--c);background:var(--bg);border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
 .daily .t{font-size:13px;font-weight:600;color:var(--c);margin-bottom:6px}
 .phase{display:grid;grid-template-columns:9em minmax(0,1fr);gap:18px;padding:16px 0;border-top:1px solid var(--line)}
-.phase .w{font:600 16px Sora,sans-serif;color:var(--c);white-space:nowrap}
+.phase .w{font:600 16px Fraunces,serif;color:var(--c);white-space:nowrap}
 .phase h3{font-size:19px;margin-bottom:4px}
 .phase p{margin:0 0 6px;color:var(--mute)}
 .phase .m{color:var(--ink);font-size:15px}
@@ -126,11 +129,11 @@ pre.copy{white-space:pre-wrap;background:var(--panel);border-radius:12px;padding
 .ghint{color:var(--c);font-weight:600;margin:6px 0 0}
 .fig{position:relative;height:clamp(300px,42vw,420px);margin-top:10px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.ax{font:13px Inter,sans-serif;fill:var(--mute)}
+.ax{font:13px "Nunito Sans",sans-serif;fill:var(--mute)}
 .gl{stroke:var(--line);stroke-width:1}
 .tg{stroke:var(--c);stroke-width:2;stroke-dasharray:6 6;opacity:.7}
-.tgt{font:600 13px Inter,sans-serif;fill:var(--c);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
-.pn{font:700 13px Inter,sans-serif;pointer-events:none}
+.tgt{font:600 13px "Nunito Sans",sans-serif;fill:var(--c);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.pn{font:700 13px "Nunito Sans",sans-serif;pointer-events:none}
 g.pt{cursor:pointer;outline:none}
 g.pt:focus-visible .ring{stroke-width:6}
 g.pt:hover .ring{stroke-width:6}
@@ -142,10 +145,10 @@ g.pt:hover .ring{stroke-width:6}
 .pchip[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}.pchip[aria-pressed=true] b{color:#fff}
 .det{margin-top:18px;border-top:5px solid var(--c);background:var(--panel);border-radius:16px;padding:20px}
 .dmeta{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;color:var(--mute);font-size:14px}
-.dmeta b{font:700 24px Sora,sans-serif;color:var(--c);white-space:nowrap}
+.dmeta b{font:700 24px Fraunces,serif;color:var(--c);white-space:nowrap}
 .det h3{font-size:22px;margin:6px 0 8px}
 .dexp{font-size:17px;margin:0 0 12px}
-.det h4{font:600 15px Inter,sans-serif;margin:0 0 6px}
+.det h4{font:600 15px "Nunito Sans",sans-serif;margin:0 0 6px}
 .how{margin:0 0 12px;padding-left:1.2em}.how li{margin-bottom:6px}
 .tip{color:var(--mute);font-size:15px;margin:0}
 .more{margin-top:36px}
@@ -155,13 +158,138 @@ g.pt:hover .ring{stroke-width:6}
 .ask{display:grid;gap:10px;margin-top:14px}
 .muted{color:var(--mute);font-size:15px}
 .fu{display:inline-block;background:color-mix(in srgb,var(--c) 14%,var(--bg));color:var(--c);font-size:13px;font-weight:600;border-radius:99px;padding:3px 10px;margin:0 0 4px}
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px)}
+.navr{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.navr .lnk{background:none;border:0;color:var(--ink);font-weight:600;min-height:44px;padding:0 10px}
+.btn.big{min-height:54px;padding:0 24px;font-size:17px;border-radius:14px}
+.btn.main{box-shadow:0 6px 18px -8px var(--c,var(--plum))}
+.lhero{background:var(--lilac);padding:clamp(28px,5vw,72px) max(5vw,16px)}
+.lhg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.lhero h1{font-size:clamp(36px,5.4vw,60px);line-height:1.04;letter-spacing:-.02em;text-wrap:balance;max-width:15ch}
+.llede{font-size:18px;color:var(--ink);opacity:.86;max-width:34em;margin:16px 0 0}
+.lcta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.lsmall{color:var(--mute);font-size:14px;margin-top:12px}
+.hcard{background:var(--bg);border-radius:24px;padding:20px;box-shadow:0 24px 60px -30px rgba(70,30,110,.45);position:relative}
+.htop{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ex{font-size:12px;font-weight:700;color:var(--plum);background:var(--lilac);border-radius:99px;padding:3px 10px}
+.hgoal{font:600 20px Fraunces,serif}
+.heta{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:6px 0 4px}
+.heta b{font:600 26px Fraunces,serif;color:var(--health)}
+.heta span{color:var(--mute);font-size:14px}
+.hsvg{width:100%;height:auto;display:block}
+.hgl{stroke:var(--line)}.htg{stroke:var(--health);stroke-dasharray:6 6;opacity:.6}.htt{font:700 12px "Nunito Sans",sans-serif;fill:var(--health)}
+.hpt circle{fill:var(--bg);stroke:var(--health);stroke-width:4}.hpt text{font:700 12px "Nunito Sans",sans-serif;fill:var(--ink)}
+.hpt.on circle{fill:var(--health)}.hpt.on text{fill:#fff}
+.hbub{border-top:4px solid var(--health);background:var(--panel);border-radius:14px;padding:12px 14px;margin-top:6px}
+.hbub b{display:block;color:var(--health);font-size:14px}.hbub span{font-size:15px}
+.hcap{font-size:13px;color:var(--mute);margin:10px 0 0}
+.lh2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;text-wrap:balance;max-width:22ch}
+.lp{font-size:17px;max-width:40em;margin:12px 0 0;color:var(--ink);opacity:.86}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
+.vcol{border:1px solid var(--line);border-radius:20px;padding:22px}
+.vcol h3{font-size:19px;margin-bottom:10px;color:var(--mute)}
+.vcol ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.vcol li{padding-left:28px;position:relative}
+.vcol li::before{content:"";position:absolute;left:4px;top:.55em;width:12px;height:2px;background:var(--mute)}
+.vcol.yes{background:var(--lilac);border-color:transparent}
+.vcol.yes h3{color:var(--plum)}
+.vcol.yes li::before{width:10px;height:6px;border:2.5px solid var(--plum);border-top:0;border-right:0;background:none;transform:rotate(-45deg);top:.4em}
+.lhrow{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.sbtns{display:none;gap:8px}
+.slider{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.lc{border-radius:24px;overflow:hidden;background:var(--bg);border:1px solid var(--line);display:flex;flex-direction:column}
+.lchead{background:var(--c);color:#fff;padding:22px;position:relative;overflow:hidden;min-height:150px}
+.lchead svg{position:absolute;right:-24px;top:-18px;width:150px;height:150px;opacity:.2}
+.lchead h3{font-size:32px}
+.lchead p{margin:6px 0 0;color:rgba(255,255,255,.9);max-width:18em}
+.lcbody{padding:20px 22px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.lchips{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.lchips li{background:color-mix(in srgb,var(--c) 12%,var(--bg));color:var(--c);font-weight:600;font-size:14px;border-radius:99px;padding:4px 11px}
+.lcbody h4{margin:6px 0 0;font:700 14px "Nunito Sans",sans-serif;color:var(--mute)}
+.lget{margin:0;padding-left:1.1em;display:grid;gap:6px}
+.lcbody .btn{margin-top:auto;align-self:flex-start}
+.lhow{background:var(--panel)}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.st{background:var(--bg);border-radius:20px;padding:22px}
+.st svg{width:48px;height:48px;fill:none;stroke:var(--plum);stroke-width:3;stroke-linecap:round}
+.st svg .f{fill:var(--sun);stroke:none}
+.st h3{font-size:21px;margin:12px 0 6px}
+.st p{margin:0;color:var(--mute)}
+.lmany{background:var(--lilac)}
+.lmg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.lmg .btn{margin-top:22px}
+.stack{position:relative;height:250px}
+.sc{position:absolute;left:calc(var(--i)*7%);top:calc(var(--i)*70px);width:80%;background:var(--bg);border-left:8px solid var(--c);border-radius:18px;padding:16px 18px;box-shadow:0 16px 40px -24px rgba(70,30,110,.5)}
+.sc b{display:block;font:600 19px Fraunces,serif}.sc span{color:var(--mute);font-size:14px}
+.lfoot{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.lfoot p{margin:4px 0 0}
+.empty{background:var(--panel);border-radius:20px;padding:28px;text-align:center}
+.mp .mpb{display:flex;gap:8px;margin-top:10px}
+@media(max-width:900px){.lhg,.lmg{grid-template-columns:minmax(0,1fr)}.stack{height:230px}}
+@media(max-width:820px){.slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:8px;scrollbar-width:none}.slider::-webkit-scrollbar{display:none}.lc{flex:0 0 86%;scroll-snap-align:start}.sbtns{display:flex}.steps3,.vs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.brand{font-size:16px;max-width:9em;text-align:left;line-height:1.15}.navr .lnk.hide-s{display:none}.lhero h1{font-size:36px}}
+.hpic{position:relative}
+.scene{width:100%;height:auto;display:block}
+.ct{font:700 14px "Nunito Sans",sans-serif}
+.hpic .hcard{position:absolute;right:-6px;bottom:-18px;width:56%;padding:14px;transform:rotate(1.5deg)}
+.hpic .hcard .hgoal{font-size:16px}.hpic .heta b{font-size:20px}.hpic .hbub span{font-size:13px}.hpic .hbub{padding:8px 10px}.hpic .hcap{display:none}
+.mini{width:100%;height:auto;display:block;margin:-6px 0 8px}
+.mt{font:600 12px "Nunito Sans",sans-serif;fill:#4b3b63}.mt.b{font-weight:800;fill:#6b2fa8}
+.lchead{display:grid;grid-template-columns:minmax(0,1fr) 140px;align-items:end;gap:6px;padding-bottom:0}
+.lchead>div{padding-bottom:22px}
+.lchead svg.cfig{position:static;opacity:1;width:140px;height:auto;display:block;margin-right:-10px}
+.lfam{background:var(--bg)}
+.fam{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.fc{background:var(--panel);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.bust{width:72px;height:auto}
+.fq{font:600 21px/1.25 Fraunces,serif;margin:0}
+.fq::before{content:"\201C"}.fq::after{content:"\201D"}
+.fa{margin-top:auto;border-top:1px solid var(--line);padding-top:12px;font-size:15px}
+.fa b{display:block;color:var(--plum)}.fa span{color:var(--mute)}
+.lend{background:var(--lilac);padding-top:clamp(36px,5vw,64px);overflow:hidden}
+.lendt{text-align:center;display:flex;flex-direction:column;align-items:center}
+.lendt .lh2{margin:0 auto}.lendt .btn{margin-top:20px}
+.crowd{display:block;width:100%;height:auto;margin-top:10px}
+
+@media(max-width:820px){.fam{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hpic .hcard{position:relative;width:100%;right:auto;bottom:auto;margin-top:4px;transform:none}.hpic{margin-bottom:0}.lchead{grid-template-columns:minmax(0,1fr) 104px}.cfig{width:104px}}
+.lshow{background:var(--bg)}
+.lsg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
+.anno{list-style:none;counter-reset:a;padding:0;margin:22px 0 26px;display:grid;gap:16px}
+.anno li{counter-increment:a;display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:12px}
+.anno li::before{content:counter(a);grid-row:span 2;width:32px;height:32px;border-radius:50%;background:var(--lilac);color:var(--plum);font-weight:800;display:grid;place-content:center}
+.anno b{font-size:17px}.anno span{color:var(--mute)}
+.dcard{border-radius:26px;overflow:hidden;background:var(--bg);box-shadow:0 30px 70px -30px rgba(70,30,110,.5);border:1px solid var(--line)}
+.dtop{background:var(--health);color:#fff;padding:20px 22px}
+.ex2{display:inline-block;background:rgba(255,255,255,.2);border-radius:99px;padding:3px 11px;font-size:13px;font-weight:700}
+.dtop h3{font-size:clamp(20px,2.4vw,26px);margin:10px 0 8px;text-wrap:balance}
+.deta{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.deta b{font:600 20px Fraunces,serif}.deta span{opacity:.85;font-size:14px}
+.dbody{padding:16px 20px 20px;--c:var(--health)}
+.dhint{color:var(--health);font-weight:700;margin:0 0 4px}
+.dsvg{width:100%;height:auto;display:block;overflow:visible}
+@media(prefers-reduced-motion:no-preference){.dpulse .ring{animation:pl 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}}
+.dchips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+.dchip{border:1px solid var(--line);background:var(--bg);border-radius:99px;min-height:38px;padding:0 12px;font-size:13px}
+.dchip b{color:var(--health)}.dchip[aria-pressed=true]{background:var(--health);border-color:var(--health);color:#fff}.dchip[aria-pressed=true] b{color:#fff}
+.ddet{border-top:4px solid var(--health);background:var(--panel);border-radius:14px;padding:14px 16px}
+.ddet h3{font-size:19px;margin:4px 0 4px}.ddet p{margin:0 0 8px}.ddet h4{margin:0 0 4px;font:700 14px "Nunito Sans",sans-serif}.ddet .how{margin:0}
+.tline{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:34px}
+.tline::before{content:"";position:absolute;left:8%;right:8%;top:27px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--plum),var(--sun))}
+.tl{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center}
+.tdot{width:58px;height:58px;border-radius:50%;background:var(--bg);border:4px solid var(--plum);display:grid;place-content:center;position:relative;z-index:1}
+.tl:last-child .tdot{border-color:var(--sun);background:var(--sun)}
+.tdot svg{width:30px;height:30px;fill:none;stroke:var(--plum);stroke-width:3;stroke-linecap:round}.tl:last-child .tdot svg{stroke:#fff}.tdot svg .f{fill:var(--sun);stroke:none}.tl:last-child .tdot svg .f{fill:#fff}
+.ttime{margin-top:12px;font-weight:800;color:var(--plum);font-size:14px;background:var(--bg);border-radius:99px;padding:2px 12px}
+.tl h3{font-size:21px;margin:10px 0 6px}.tl p{margin:0;color:var(--mute);max-width:22em}
+@media(max-width:900px){.lsg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.tline{grid-template-columns:minmax(0,1fr);gap:22px}.tline::before{left:27px;right:auto;top:20px;bottom:20px;width:4px;height:auto;background:linear-gradient(180deg,var(--plum),var(--sun))}.tl{display:grid;grid-template-columns:58px minmax(0,1fr);column-gap:16px;text-align:left;align-items:start}.tl .tdot{grid-row:span 3}.ttime{margin-top:6px;justify-self:start}.tl h3{margin-top:6px}}
 @media(max-width:820px){.cats{grid-template-columns:minmax(0,1fr)}.cat{min-height:200px}.herog,.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.phase{grid-template-columns:minmax(0,1fr);gap:4px}.scale{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}.prog i{transition:none}}
 </style>
 </head>
 <body>
-<div class="bar"><button class="brand" data-act="home">Realistic Goal Planner</button><button class="btn" data-act="mine" id="mineBtn" hidden>My plans</button></div>
+<header class="bar"><button class="brand" data-act="home">Realistic Goal Planner</button><nav class="navr"><button class="lnk hide-s" data-act="howlink">How it works</button><button class="lnk" data-act="mine" id="mineBtn">My plans</button><button class="btn main" data-act="start">Start planning</button></nav></header>
 <main id="app"></main>
 <script>
 /* ============ SETUP: paste your Cloudflare Worker address between the quotes ============
@@ -243,7 +371,7 @@ const ICON={health:'<path d="M85 150 25 92a33 33 0 0 1 60-48 33 33 0 0 1 60 48z"
 let path=[];let leaf=null;let qs=[];let qi=0;let ans={};let plan=null;let sample=null,db=null,uid=null,mine=[];
 const node=p=>{let n={kids:TREE};for(const k of p)n=n.kids[k];return n};
 const cat=()=>path[0];
-const setC=()=>document.body.style.setProperty('--c',CC[cat()]||'var(--ink)');
+const setC=()=>document.body.style.setProperty('--c',CC[cat()]||'var(--plum)');
 
 /* ---------- views ---------- */
 function home(){
@@ -256,8 +384,240 @@ function home(){
  h+='</div>'+mineList()+'</div></section>';
  return h;
 }
+
+/* ---------- illustrated people (drawn in code) ---------- */
+const SK=['#8d5524','#c68642','#e0ac69','#a16e4b','#6b4226','#d29a6a'];
+const HAIRC=['#1f1a17','#3b2a20','#2b1d14','#4a2f22'];
+function hairSVG(st,c,top){
+ if(st==='bun')return '<circle cx="0" cy="-168" r="8" fill="'+c+'"/><path d="M-15,-150 Q-16,-167 0,-167 Q16,-167 15,-150 Q8,-160 0,-159 Q-8,-160 -15,-150Z" fill="'+c+'"/>';
+ if(st==='long')return '<path d="M-16,-152 Q-18,-170 0,-169 Q18,-170 16,-152 L18,-122 Q10,-118 8,-130 L8,-150 Q0,-158 -8,-150 L-8,-130 Q-10,-118 -18,-122Z" fill="'+c+'"/>';
+ if(st==='curly')return [[-12,-160],[-5,-166],[4,-166],[11,-160],[14,-152],[-14,-152]].map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="6.5" fill="'+c+'"/>').join('');
+ if(st==='hijab')return '<path d="M-14.5,-152 Q-14,-166 0,-166 Q14,-166 14.5,-152 Q8,-161 0,-161 Q-8,-161 -14.5,-152Z" fill="'+top+'"/><path d="M-14.5,-152 Q-14,-166 0,-166 Q14,-166 14.5,-152" fill="none" stroke="rgba(0,0,0,.15)" stroke-width="2"/>';
+ return '<path d="M-15,-150 Q-17,-168 0,-168 Q17,-168 15,-150 Q10,-160 -2,-158 Q-10,-157 -15,-150Z" fill="'+c+'"/>';
+}
+function face(skin,st){
+ return (st==='hijab'?'':'')+'<circle cx="0" cy="-150" r="14" fill="'+skin+'"/><circle cx="-5" cy="-151" r="1.7" fill="#2a1c3b"/><circle cx="5" cy="-151" r="1.7" fill="#2a1c3b"/><path d="M-4.5,-145 Q0,-141.5 4.5,-145" fill="none" stroke="#2a1c3b" stroke-width="1.6" stroke-linecap="round"/><circle cx="-9" cy="-146" r="2.4" fill="#f08a7a" opacity=".35"/><circle cx="9" cy="-146" r="2.4" fill="#f08a7a" opacity=".35"/>';
+}
+const limb=(d,c,w)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+(w||10)+'" stroke-linecap="round" stroke-linejoin="round"/>';
+const hand=(x,y,skin)=>'<circle cx="'+x+'" cy="'+y+'" r="4.6" fill="'+skin+'"/>';
+const shoe=(x,y)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="8" ry="4" fill="#2a1c3b"/>';
+const TORSO=(top)=>'<path d="M-17,-131 Q0,-138 17,-131 L16,-84 Q0,-80 -16,-84Z" fill="'+top+'"/>';
+const KURTA=(top)=>'<path d="M-17,-131 Q0,-138 17,-131 L21,-62 Q0,-56 -21,-62Z" fill="'+top+'"/>';
+function fig(o){
+ const sk=o.skin||SK[0],hc=o.hairC||HAIRC[0],top=o.top||'#6b2fa8',bot=o.bot||'#2a1c3b',st=o.hair||'short',pose=o.pose||'stand';
+ const body=o.kurta?KURTA(top):TORSO(top);let legs='',arms='',extra='',back='';
+ const head=(st==='long'?hairSVG('long',hc,top):st==='hijab'?'<path d="M-20,-150 Q-20,-174 0,-174 Q20,-174 20,-150 L22,-124 Q0,-114 -22,-124Z" fill="'+top+'"/>':'')+face(sk,st)+(st==='long'?'<path d="M-14,-152 Q-14,-166 0,-166 Q14,-166 14,-152 Q8,-160 0,-159 Q-8,-160 -14,-152Z" fill="'+hc+'"/>':hairSVG(st,hc,top));
+ if(pose==='stand'||pose==='phone'||pose==='wave'){
+  legs=limb('M-7,-84 L-9,-6',bot,12)+limb('M7,-84 L9,-6',bot,12)+shoe(-11,-3)+shoe(11,-3);
+  arms=pose==='phone'?limb('M-16,-126 Q-24,-104 -18,-86',top,9)+hand(-18,-84,sk)+limb('M16,-126 Q24,-108 8,-104',top,9)+'<rect x="-2" y="-120" width="12" height="20" rx="3" fill="#2a1c3b"/><rect x="0" y="-118" width="8" height="15" rx="1.5" fill="#c9b3f5"/>'+hand(6,-104,sk)
+   :pose==='wave'?limb('M-16,-126 Q-24,-104 -18,-86',top,9)+hand(-18,-84,sk)+limb('M16,-127 Q30,-140 30,-162',top,9)+hand(30,-166,sk)
+   :limb('M-16,-126 Q-24,-104 -18,-86',top,9)+hand(-18,-84,sk)+limb('M16,-126 Q24,-104 18,-86',top,9)+hand(18,-84,sk);
+ }else if(pose==='walk'){
+  legs=limb('M-6,-84 Q-12,-46 -20,-6',bot,12)+limb('M6,-84 Q12,-46 18,-6',bot,12)+shoe(-22,-3)+shoe(20,-3);
+  arms=limb('M-16,-126 Q-26,-108 -26,-90',top,9)+hand(-26,-88,sk)+limb('M16,-126 Q22,-106 30,-94',top,9)+hand(31,-92,sk);
+ }else if(pose==='run'){
+  legs=limb('M-6,-84 L-22,-52 L-40,-34',bot,12)+limb('M6,-84 L18,-50 L12,-8',bot,12)+shoe(-44,-32)+shoe(14,-4);
+  arms=limb('M-14,-126 L-30,-110 L-22,-94',top,9)+hand(-21,-92,sk)+limb('M14,-126 L28,-112 L40,-124',top,9)+hand(42,-126,sk);
+ }else if(pose==='sit'){
+  legs=limb('M-8,-84 Q-30,-74 -34,-62 Q-14,-56 6,-62',bot,12)+limb('M8,-84 Q30,-74 34,-62 Q14,-56 -6,-62',bot,12);
+  arms=limb('M-16,-126 Q-26,-104 -10,-92',top,9)+hand(-8,-91,sk)+limb('M16,-126 Q26,-104 10,-92',top,9)+hand(8,-91,sk);
+  extra='<path d="M-30,-90 L30,-90 L24,-66 L-24,-66Z" fill="#d9cdf0"/><rect x="-32" y="-92" width="64" height="5" rx="2.5" fill="#b8a6dc"/><circle cx="0" cy="-79" r="3" fill="#fff"/>';
+ }else if(pose==='slump'){
+  legs=limb('M-8,-84 L22,-80 L22,-6',bot,12)+limb('M4,-84 L30,-80 L32,-6',bot,12)+shoe(25,-3)+shoe(35,-3);
+  back='<rect x="-26" y="-84" width="60" height="22" rx="8" fill="#c9b3f5"/><rect x="-34" y="-120" width="18" height="58" rx="8" fill="#b8a6dc"/>';
+  arms=limb('M-14,-124 Q-6,-100 14,-104',top,9)+limb('M14,-124 Q26,-104 18,-106',top,9)+'<rect x="12" y="-118" width="12" height="20" rx="3" fill="#2a1c3b"/><rect x="14" y="-116" width="8" height="15" rx="1.5" fill="#c9b3f5"/>'+hand(16,-104,sk)+hand(22,-106,sk);
+  return '<g transform="translate('+o.x+','+o.y+') scale('+(o.s||1)+')">'+back+legs+'<g transform="rotate(14 0 -84)">'+body+'<rect x="-4" y="-138" width="8" height="8" fill="'+sk+'"/><g transform="rotate(10 0 -138)">'+head+'</g></g>'+arms+'</g>';
+ }
+ const flip=o.flip?' scale(-1,1)':'';
+ return '<g transform="translate('+o.x+','+o.y+') scale('+(o.s||1)+')'+flip+'">'+back+legs+'<rect x="-4" y="-138" width="8" height="8" fill="'+sk+'"/>'+body+arms+head+extra+'</g>';
+}
+function bust(o){
+ const sk=o.skin,hc=o.hairC||HAIRC[0],st=o.hair||'short',top=o.top;
+ const head=(st==='long'?hairSVG('long',hc,top):st==='hijab'?'<path d="M-20,-150 Q-20,-174 0,-174 Q20,-174 20,-150 L22,-124 Q0,-114 -22,-124Z" fill="'+top+'"/>':'')+face(sk,st)+(st==='long'?'<path d="M-14,-152 Q-14,-166 0,-166 Q14,-166 14,-152 Q8,-160 0,-159 Q-8,-160 -14,-152Z" fill="'+hc+'"/>':hairSVG(st,hc,top));
+ return '<svg viewBox="-40 -185 80 85" class="bust" aria-hidden="true"><circle cx="0" cy="-142" r="40" fill="'+o.bg+'"/><path d="M-30,-102 Q-28,-128 0,-130 Q28,-128 30,-102Z" fill="'+top+'"/><rect x="-4" y="-138" width="8" height="10" fill="'+sk+'"/>'+head+'</svg>';
+}
+const cloud=(x,y,w,txt,c)=>'<g transform="translate('+x+','+y+')"><rect x="'+(-w/2)+'" y="-15" width="'+w+'" height="34" rx="17" fill="'+c+'" opacity=".14"/><rect x="'+(-w/2)+'" y="-17" width="'+w+'" height="34" rx="17" fill="#fff"/><text x="0" y="5.5" text-anchor="middle" class="ct" fill="'+c+'">'+txt+'</text></g>';
+function heroScene(){
+ return '<svg viewBox="0 0 520 440" class="scene" role="img" aria-label="A woman with many goals in mind, turning them into one clear plan">'+
+ '<ellipse cx="250" cy="410" rx="130" ry="14" fill="#e2d4fa"/>'+
+ '<path d="M120,380 Q70,230 200,190 Q320,150 380,240 Q420,330 360,384Z" fill="#e9dcfd"/>'+
+ cloud(110,70,128,'Lose 8 kg','#7c3aed')+cloud(270,36,150,'₹2 lakh salary','#4c1d95')+cloud(420,92,158,'Learn video editing','#9b4dca')+cloud(96,142,122,'Read more','#6b2fa8')+cloud(410,170,124,'Sleep by 11','#c2601f')+
+ '<circle cx="282" cy="150" r="5" fill="#c9b3f5"/><circle cx="296" cy="128" r="7" fill="#c9b3f5"/>'+
+ fig({x:250,y:404,s:1.45,skin:SK[2],hair:'bun',hairC:HAIRC[0],top:'#6b2fa8',bot:'#2a1c3b',pose:'phone',kurta:true})+
+ 
+ '</svg>';
+}
+function scrollScene(){
+ return '<svg viewBox="0 0 300 220" class="mini" role="img" aria-label="Someone stuck scrolling saved videos"><ellipse cx="120" cy="208" rx="100" ry="9" fill="#ece3f6"/>'+
+ fig({x:110,y:206,s:0.95,skin:SK[1],hair:'short',hairC:HAIRC[1],top:'#a89cc0',bot:'#4b3b63',pose:'slump'})+
+ [['Saved: 10 diet hacks',196,40],['Saved: rich by 25?',214,82],['Saved: 5am routine',200,124]].map(c=>'<g transform="translate('+c[1]+','+c[2]+') rotate(-4)"><rect x="-56" y="-13" width="112" height="30" rx="9" fill="#e6dcf6"/><rect x="-56" y="-15" width="112" height="30" rx="9" fill="#f6f1fd"/><text x="0" y="4.5" text-anchor="middle" class="mt">'+c[0]+'</text></g>').join('')+
+ '<g transform="translate(62,40)"><rect x="-30" y="-14" width="60" height="28" rx="14" fill="#f3ecfd"/><text x="0" y="5" text-anchor="middle" class="mt b">247 saved</text></g></svg>';
+}
+function pathScene(){
+ return '<svg viewBox="0 0 300 220" class="mini" role="img" aria-label="Someone walking a path with dated milestones"><path d="M10,196 C90,196 120,150 170,140 S250,90 292,70" fill="none" stroke="#e2d4fa" stroke-width="22" stroke-linecap="round"/><path d="M10,196 C90,196 120,150 170,140 S250,90 292,70" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 10"/>'+
+ [[120,166,'Week 4'],[200,126,'Week 12'],[276,78,'Goal']].map((f,i)=>'<g transform="translate('+f[0]+','+f[1]+')"><path d="M0,0 L0,-40" stroke="#6b2fa8" stroke-width="3"/><path d="M0,-40 L26,-33 L0,-26Z" fill="'+(i===2?'#f2a06b':'#7c3aed')+'"/><text x="'+(i===2?-6:4)+'" y="14" text-anchor="'+(i===2?'end':'start')+'" class="mt b">'+f[2]+'</text></g>').join('')+
+ fig({x:62,y:200,s:0.82,skin:SK[3],hair:'curly',hairC:HAIRC[0],top:'#f2a06b',bot:'#2a1c3b',pose:'walk'})+'</svg>';
+}
+function cardFig(k){
+ if(k==='health')return '<svg viewBox="0 0 170 150" class="cfig" aria-hidden="true"><ellipse cx="88" cy="142" rx="60" ry="6" fill="rgba(255,255,255,.25)"/>'+fig({x:90,y:140,s:0.78,skin:SK[4],hair:'long',hairC:HAIRC[0],top:'#f2a06b',bot:'#2a1c3b',pose:'run'})+'</svg>';
+ if(k==='money')return '<svg viewBox="0 0 170 150" class="cfig" aria-hidden="true"><ellipse cx="88" cy="142" rx="60" ry="6" fill="rgba(255,255,255,.25)"/><rect x="104" y="112" width="36" height="28" rx="5" fill="#f2a06b"/><path d="M122,112 L122,70" stroke="#7cc8a4" stroke-width="4"/>'+[[110,88],[134,80],[112,66],[132,58]].map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="9" fill="#ffd27a" stroke="#e0a63a" stroke-width="2"/><text x="'+p[0]+'" y="'+(p[1]+4)+'" text-anchor="middle" font-size="10" font-weight="700" fill="#a86a12">₹</text>').join('')+fig({x:62,y:140,s:0.74,skin:SK[1],hair:'short',hairC:HAIRC[2],top:'#c9b3f5',bot:'#2a1c3b',pose:'wave'})+'</svg>';
+ return '<svg viewBox="0 0 170 150" class="cfig" aria-hidden="true"><ellipse cx="88" cy="142" rx="64" ry="6" fill="rgba(255,255,255,.25)"/>'+fig({x:86,y:184,s:0.86,skin:SK[5],hair:'hijab',hairC:HAIRC[0],top:'#f6d6e4',bot:'#2a1c3b',pose:'sit'})+'<g transform="translate(138,40)"><rect x="-14" y="-10" width="28" height="20" rx="4" fill="#fff"/><path d="M-4,-5 L6,0 L-4,5Z" fill="#9b4dca"/></g></svg>';
+}
+function crowdScene(){
+ return '<svg viewBox="0 0 900 260" class="crowd" role="img" aria-label="People walking up a hill together toward their goals" preserveAspectRatio="xMidYMax meet"><circle cx="760" cy="96" r="54" fill="#f6c69f"/><path d="M0,260 L0,210 Q300,180 520,150 T900,100 L900,260Z" fill="#d8c6f7"/><path d="M0,260 L0,236 Q340,214 560,190 T900,160 L900,260Z" fill="#c6aef1"/>'+
+ '<g transform="translate(820,96)"><path d="M0,0 L0,-44" stroke="#6b2fa8" stroke-width="4"/><path d="M0,-44 L30,-36 L0,-28Z" fill="#f2a06b"/></g>'+
+ fig({x:210,y:192,s:0.62,skin:SK[0],hair:'bun',hairC:HAIRC[1],top:'#7c3aed',pose:'walk',kurta:true})+
+ fig({x:330,y:180,s:0.66,skin:SK[3],hair:'short',hairC:HAIRC[0],top:'#f2a06b',pose:'walk'})+
+ fig({x:450,y:166,s:0.62,skin:SK[5],hair:'hijab',top:'#9b4dca',pose:'walk'})+
+ fig({x:570,y:148,s:0.66,skin:SK[2],hair:'curly',hairC:HAIRC[0],top:'#4c1d95',pose:'wave'})+'</svg>';
+}
+const FAMILIAR=[
+ {b:{skin:SK[2],hair:'long',hairC:HAIRC[0],top:'#7c3aed',bg:'#efe4fd'},q:'I\'ve saved 200 fitness reels and tried none of them.',a:'Health',get:'A safe weekly pace and 3 daily actions. No reel needed.'},
+ {b:{skin:SK[4],hair:'short',hairC:HAIRC[2],top:'#4c1d95',bg:'#e7e0fb'},q:'I\'ve been "about to switch jobs" for two years.',a:'Money',get:'The salary steps, the dates, and what to do this week.'},
+ {b:{skin:SK[5],hair:'hijab',top:'#9b4dca',bg:'#f5e6fb'},q:'Six courses open. Finished: zero.',a:'Skills',get:'One skill, practice hours for your level, and a ready date.'}];
+
+const DEMO=[{w:2,v:86.6,label:'First results',title:'About 1.5 kg down',expect:'Mostly water and less bloating. Clothes feel a little easier.',how:['Half your plate vegetables, a quarter dal or paneer, a quarter roti','Protein in every meal','Swap sugary chai for less sugar']},
+ {w:8,v:82,label:'People notice',title:'Down to 82 kg',expect:'People start noticing. Your face and waist look different in photos.',how:['Keep the plate rule, don\'t cut food further','Add 2,000 steps a day','Sleep 7 to 8 hours']},
+ {w:15,v:77.5,label:'Push through',title:'77.5 kg',expect:'Progress slows. A 2 to 3 week stall is normal, not failure.',how:['Re-check portions','One relaxed meal a week, not a relaxed weekend']},
+ {w:22,v:72,label:'Goal',title:'Goal: 72 kg',expect:'You reach your goal. Now eat a little more and keep walking to hold it.',how:['Add food back slowly while your weight holds','Keep weighing weekly for 3 months']}];
+let demoSel=1;
+function demoGraph(){
+ const W=560,H=250,pl=46,pr=18,pt=18,pb=34,tot=24,lo=70,hi=90;
+ const X=w=>pl+w/tot*(W-pl-pr),Y=v=>pt+(1-(v-lo)/(hi-lo))*(H-pt-pb);
+ const pts=[{w:0,v:88}].concat(DEMO);
+ let d='M'+X(0)+','+Y(88);for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],m=(X(a.w)+X(b.w))/2;d+=' C'+m+','+Y(a.v)+' '+m+','+Y(b.v)+' '+X(b.w)+','+Y(b.v)}
+ let g='<svg viewBox="0 0 '+W+' '+H+'" class="dsvg" role="img" aria-label="Example graph: body weight from 88 kg to 72 kg over 24 weeks"><defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--health)" stop-opacity=".28"/><stop offset="1" stop-color="var(--health)" stop-opacity="0"/></linearGradient></defs>';
+ [88,82,76,70].forEach(v=>{g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" class="gl"/><text x="'+(pl-8)+'" y="'+(Y(v)+4)+'" text-anchor="end" class="ax">'+v+' kg</text>'});
+ [0,8,16,24].forEach(w=>{g+='<text x="'+X(w)+'" y="'+(H-10)+'" text-anchor="middle" class="ax">'+(w?'Week '+w:'Now')+'</text>'});
+ g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(72)+'" y2="'+Y(72)+'" class="tg" style="stroke:var(--health)"/><text x="'+(pl+60)+'" y="'+(Y(72)-8)+'" class="tgt" style="fill:var(--health)">Goal 72 kg</text>';
+ g+='<path d="'+d+' L'+X(24)+','+(H-pb)+' L'+X(0)+','+(H-pb)+' Z" fill="url(#dg)"/><path d="'+d+'" fill="none" stroke="var(--health)" stroke-width="4" stroke-linecap="round"/><circle cx="'+X(0)+'" cy="'+Y(88)+'" r="6" fill="var(--health)"/>';
+ DEMO.forEach((p,i)=>{const on=i===demoSel;g+='<g class="pt'+(on?'':' dpulse')+'" data-act="demo" data-i="'+i+'" tabindex="0" role="button" aria-label="Point '+(i+1)+': week '+p.w+'"><circle cx="'+X(p.w)+'" cy="'+Y(p.v)+'" r="22" fill="transparent"/><circle class="ring" cx="'+X(p.w)+'" cy="'+Y(p.v)+'" r="14" fill="'+(on?'var(--health)':'var(--bg)')+'" stroke="var(--health)" stroke-width="4"/><text x="'+X(p.w)+'" y="'+(Y(p.v)+5)+'" text-anchor="middle" class="pn" fill="'+(on?'#fff':'var(--ink)')+'">'+(i+1)+'</text></g>'});
+ return g+'</svg>';
+}
+function demoDetail(){const p=DEMO[demoSel];return '<div class="ddet"><div class="dmeta"><span>Week '+p.w+'</span><b>'+p.v+' kg</b></div><h3>'+p.title+'</h3><p>'+p.expect+'</p><h4>How you get here</h4><ul class="how">'+p.how.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>'}
+function demoRender(){const g=$('#demoG'),dd=$('#demoD');if(g)g.innerHTML=demoGraph();if(dd)dd.innerHTML=demoDetail();document.querySelectorAll('.dchip').forEach((b,j)=>b.setAttribute('aria-pressed',j===demoSel))}
+function showcase(){
+ return '<section class="band lshow" id="preview"><div class="wrap lsg"><div class="lstext"><h2 class="lh2">This is what you walk away with.</h2><p class="lp">Not a list of tips. A plan built from your answers, on one screen.</p><ol class="anno"><li><b>A realistic date</b><span>How long it really takes, and roughly when you\'ll get there.</span></li><li><b>Milestones on a graph</b><span>See exactly where you should be, week by week.</span></li><li><b>What to do at each point</b><span>Tap a point for the 2 to 4 actions that get you there.</span></li></ol><button class="btn main big" data-act="start">Get my plan</button></div>'+
+ '<div class="dcard"><div class="dtop" style="--c:var(--health)"><span class="ex2">Example plan · Diet</span><h3>You can realistically reach 72 kg in about 20 to 24 weeks.</h3><div class="deta"><b>20 to 24 weeks</b><span>Around June 2027</span></div></div><div class="dbody"><p class="dhint">Try it: tap a point on the graph.</p><div id="demoG">'+demoGraph()+'</div><div class="dchips">'+DEMO.map((p,i)=>'<button class="dchip" data-act="demo" data-i="'+i+'" aria-pressed="'+(i===demoSel)+'"><b>'+(i+1)+'</b> Week '+p.w+' · '+p.label+'</button>').join('')+'</div><div id="demoD">'+demoDetail()+'</div></div></div></div></section>';
+}
+
+/* ---------- landing page ---------- */
+const LCARDS=[
+ {k:'health',title:'Health',for:'For your body and your mind',chips:['Diet and weight','Daily steps','Gym','Journaling','Meditation'],get:['A safe weekly pace, never crash diets','Meals that match how you eat','The week you can expect your goal'],btn:'Plan a health goal'},
+ {k:'money',title:'Money',for:'For earning more, or growing what you have',chips:['Job and salary','Business','Mutual funds','SIP','FD','Stocks'],get:['Real compounding maths, explained simply','Salary steps based on how raises really happen','Monthly milestones to check against'],btn:'Plan a money goal'},
+ {k:'skills',title:'Skills',for:'For learning something that pays off',chips:['Video editing','Graphic design','Social media','Coding','Writing','Speaking'],get:['Practice hours worked out for your level','A portfolio target, piece by piece','When you\'ll be ready to earn'],btn:'Plan a skill goal'}];
+function heroArt(){
+ const pts=[[40,62],[120,96],[205,128],[290,150],[370,160]];
+ let d='M'+pts[0].join(',');for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],m=(a[0]+b[0])/2;d+=' C'+m+','+a[1]+' '+m+','+b[1]+' '+b[0]+','+b[1]}
+ return '<div class="hcard" aria-label="Example plan"><div class="htop"><span class="ex">Example plan</span><span class="hgoal">Lose 8 kg</span></div><div class="heta"><b>20 to 24 weeks</b><span>Around June 2027</span></div>'+
+ '<svg viewBox="0 0 410 200" class="hsvg" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--health)" stop-opacity=".3"/><stop offset="1" stop-color="var(--health)" stop-opacity="0"/></linearGradient></defs>'+
+ [60,100,140,180].map(y=>'<line x1="20" x2="395" y1="'+y+'" y2="'+y+'" class="hgl"/>').join('')+
+ '<line x1="20" x2="395" y1="160" y2="160" class="htg"/><text x="60" y="152" class="htt">Goal 72 kg</text>'+
+ '<path d="'+d+' L370,190 L40,190 Z" fill="url(#hg)"/><path d="'+d+'" fill="none" stroke="var(--health)" stroke-width="4" stroke-linecap="round"/>'+
+ pts.slice(1).map((p,i)=>'<g class="'+(i===1?'hpt on':'hpt')+'"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="12"/><text x="'+p[0]+'" y="'+(p[1]+4.5)+'" text-anchor="middle">'+(i+1)+'</text></g>').join('')+
+ '<circle cx="40" cy="62" r="6" fill="var(--health)"/></svg>'+
+ '<div class="hbub"><b>Week 8 · 82 kg</b><span>People start noticing. Keep the plate rule and add 2,000 steps a day.</span></div><p class="hcap">Tap any point to see what to do, and when.</p></div>';
+}
+function landing(){
+ path=[];leaf=null;plan=null;document.body.style.setProperty('--c','var(--plum)');
+ const cards=LCARDS.map(c=>'<article class="lc" style="--c:'+CC[c.k]+'"><div class="lchead"><div><h3>'+c.title+'</h3><p>'+c.for+'</p></div>'+cardFig(c.k)+'</div><div class="lcbody"><ul class="lchips">'+c.chips.map(x=>'<li>'+x+'</li>').join('')+'</ul><h4>What you get</h4><ul class="lget">'+c.get.map(x=>'<li>'+x+'</li>').join('')+'</ul><button class="btn main" data-act="opencat" data-k="'+c.k+'">'+c.btn+'</button></div></article>').join('');
+ return '<section class="lhero"><div class="wrap lhg"><div><h1>You already know what you want. Let\'s put a date on it.</h1><p class="llede">Most goals don\'t fail for lack of answers. They fail because we keep searching for answers we already have: one more video, one more thread, one more plan that only feels like progress.</p><p class="llede">Take 2 minutes instead. Pick a goal, answer a few quick questions, and get a realistic timeline with the few things to do each day.</p><div class="lcta"><button class="btn main big" data-act="start">Plan my first goal</button><button class="btn big" data-act="scroll" data-v="how">How it works</button></div><p class="lsmall">Free, no sign-up, about 2 minutes.</p></div><div class="hpic">'+heroScene()+'</div></div></section>'+showcase()+
+ '<section class="band lwhy"><div class="wrap"><h2 class="lh2">More answers won\'t move you. Action will.</h2><p class="lp">Searching feels productive. It quietly feeds the part of us that likes to feel busy and clever, and it keeps us from starting. This planner does the thinking with you in two minutes, so the rest of your time goes into doing.</p><div class="vs"><div class="vcol">'+scrollScene()+'<h3>What usually happens</h3><ul><li>Saving one more reel about it</li><li>Waiting for the perfect plan</li><li>A big goal with no date, so it stays a wish</li></ul></div><div class="vcol yes">'+pathScene()+'<h3>What you get here</h3><ul><li>A realistic date you can trust</li><li>3 or 4 small actions a day, sized to your time</li><li>Milestones, so you can see you\'re on track</li></ul></div></div></div></section>'+
+ '<section class="band" id="areas"><div class="wrap"><div class="lhrow"><div><h2 class="lh2">Pick where to start</h2><p class="lp">Three areas, and the goals people care about most.</p></div><div class="sbtns"><button class="btn" data-act="slide" data-v="-1" aria-label="Previous card">‹</button><button class="btn" data-act="slide" data-v="1" aria-label="Next card">›</button></div></div><div class="slider" id="slider">'+cards+'</div></div></section>'+
+ '<section class="band lfam"><div class="wrap"><h2 class="lh2">Sound familiar?</h2><p class="lp">You\'re not lazy. You\'re just missing a date and a next step.</p><div class="fam">'+FAMILIAR.map(f=>'<div class="fc">'+bust(f.b)+'<p class="fq">'+esc(f.q)+'</p><div class="fa"><b>'+f.a+' plan</b><span>'+esc(f.get)+'</span></div></div>').join('')+'</div></div></section>'+
+ '<section class="band lhow" id="how"><div class="wrap"><h2 class="lh2">Two minutes, start to finish</h2><div class="tline">'+
+  [['<circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="3" class="f"/>','0:00','Pick a goal','Health, money or skills, then the exact goal you have in mind.'],['<rect x="6" y="10" width="36" height="8" rx="4"/><rect x="6" y="22" width="24" height="8" rx="4"/><rect x="6" y="34" width="30" height="8" rx="4"/>','0:20','Answer 4 or 5 quick screens','Mostly taps. Your numbers, your time, and what usually gets in your way.'],['<path d="M6 40 C16 38 18 22 26 20 S38 10 42 8"/><circle cx="18" cy="30" r="3.5" class="f"/><circle cx="32" cy="16" r="3.5" class="f"/>','2:00','Get your timeline','A graph with milestones. Tap each one to see what to do and when.']].map(s2=>'<div class="tl"><div class="tdot"><svg viewBox="0 0 48 48" aria-hidden="true">'+s2[0]+'</svg></div><span class="ttime">'+s2[1]+'</span><h3>'+s2[2]+'</h3><p>'+s2[3]+'</p></div>').join('')+'</div></div></section>'+
+ '<section class="band lmany"><div class="wrap lmg"><div><h2 class="lh2">Lots of goals on your mind? That\'s okay.</h2><p class="lp">You don\'t have to do everything at once. You just need to know when each one can realistically happen. Plan one, save it, plan the next.</p><p class="lp">Your plans stay in <b>My plans</b> on this device, and you can download any of them as a PDF or a Word document.</p><button class="btn main big" data-act="start">Plan my first goal</button></div><div class="stack" aria-hidden="true">'+
+  [['health','Lose 8 kg','June 2027'],['money','₹10 lakh through SIP','2030'],['skills','Video editing, client-ready','July 2027']].map((s,i)=>'<div class="sc" style="--c:'+CC[s[0]]+';--i:'+i+'"><b>'+s[1]+'</b><span>Around '+s[2]+'</span></div>').join('')+'</div></div></section>'+
+ '<section class="lend"><div class="wrap lendt"><h2 class="lh2">Your plan is two minutes away.</h2><p class="lp">Pick one goal. You can plan the rest after.</p><button class="btn main big" data-act="start">Plan my first goal</button></div>'+crowdScene()+'</section>'+
+ '<footer class="lfoot"><div class="wrap"><b>Realistic Goal Planner</b><p>Plans are estimates to guide you, not medical or financial advice. Your saved plans live only on your device.</p></div></footer>';
+}
+function mineView(){
+ document.body.style.setProperty('--c','var(--plum)');
+ let h='<section class="band"><div class="wrap"><h1 class="q" style="max-width:none">My plans</h1><p class="lede">Saved on this device. Clearing your browser data or switching devices won\'t bring them along, so download the ones you want to keep.</p>';
+ if(!mine.length)return h+'<div class="empty"><p>No saved plans yet. Plan a goal and tap <b>Save this plan</b>.</p><button class="btn main big" data-act="start">Plan my first goal</button></div></div></section>';
+ return h+'<div class="tiles">'+mine.map((p,i)=>'<div class="tile mp" style="--c:'+(CC[p.cat]||'var(--plum)')+'"><b>'+esc(p.goal)+'</b><span>'+esc(p.plan?.timeline_summary||'')+' · '+esc((p.plan?.eta||'').replace(' if you follow the plan',''))+'</span><div class="mpb"><button class="btn main" data-act="openplan" data-i="'+i+'">Open</button><button class="btn" data-act="delplan" data-i="'+i+'">Remove</button></div></div>').join('')+'</div></div></section>';
+}
+function updMine(){const b=$('#mineBtn');if(b)b.textContent='My plans'+(mine.length?' ('+mine.length+')':'')}
+
+/* ---------- downloads: PDF and Word ---------- */
+const LIBS={};
+function loadScript(src){return LIBS[src]||(LIBS[src]=new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>{delete LIBS[src];rej(new Error('load'))};document.head.appendChild(s)}))}
+function lightColor(expr){const d=document.createElement('div');d.style.cssText='color-scheme:light;color:'+expr+';position:absolute;left:-9999px';document.body.appendChild(d);const c=getComputedStyle(d).color;d.remove();return c}
+async function graphPNG(){
+ const s=$('#gsvg');if(!s)return null;
+ const W=s.clientWidth||800,H=s.clientHeight||380;
+ const cols={c:lightColor('var(--c)'),bg:'#ffffff',ink:lightColor('var(--ink)'),mute:lightColor('var(--mute)'),line:lightColor('var(--line)')};
+ let x=s.outerHTML.replace(/var\(--c\)/g,cols.c).replace(/var\(--bg\)/g,cols.bg).replace(/var\(--ink\)/g,cols.ink);
+ const css='<style>text{font-family:Arial,sans-serif}.ax{font-size:13px;fill:'+cols.mute+'}.gl{stroke:'+cols.line+';stroke-width:1}.tg{stroke:'+cols.c+';stroke-width:2;stroke-dasharray:6 6;opacity:.7}.tgt{font-size:13px;font-weight:700;fill:'+cols.c+'}.pn{font-size:13px;font-weight:700}</style>';
+ x=x.replace(/<svg[^>]*>/,'<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">'+css+'<rect width="100%" height="100%" fill="#fff"/>');
+ const img=new Image();const url='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(x);
+ await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=url});
+ const cv=document.createElement('canvas');cv.width=W*2;cv.height=H*2;const g=cv.getContext('2d');g.scale(2,2);g.drawImage(img,0,0,W,H);
+ return {data:cv.toDataURL('image/png'),jpg:cv.toDataURL('image/jpeg',0.9),w:W,h:H};
+}
+const slug=t=>String(t||'plan').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'plan';
+function planSections(){
+ const p=normalize(plan.plan),m=p.metric||{};
+ return {p,m,points:p.points.map((x,i)=>({head:(i+1)+'. '+whenLabel(x.week)+', around '+wkDate(+x.week||0)+': '+fmtV(x.value,m.unit),title:x.title||x.label,expect:x.expect,how:Array.isArray(x.how)?x.how:[],tip:x.tip})),
+  extra:[['Every week',(p.weekly||[]).map(w=>w.action+'. '+(w.why||''))],['Rules to stay on track',[p.track?'Track: '+p.track:null].concat((p.rules||[]).map(r=>r.rule)).filter(Boolean)],['What could slow you down',(p.risks||[]).map(r=>r.risk+': '+r.fix)]]};
+}
+function saveBlob(blob,name){const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+async function downloadPDF(btn){
+ const note=$('#actNote'),old=btn.textContent;btn.disabled=true;btn.textContent='Preparing PDF…';
+ try{
+  await loadScript('https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js');
+  const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'pt',format:'a4'});
+  const T=t=>String(t??'').replace(/₹/g,'Rs ').replace(/→/g,'->').replace(/[‘’]/g,"'").replace(/[“”]/g,'"');
+  const PW=doc.internal.pageSize.getWidth(),PH=doc.internal.pageSize.getHeight(),M=48,CW=PW-2*M;let y=M;
+  const C=lightColor('var(--c)').match(/\d+/g).map(Number);
+  const need=h=>{if(y+h>PH-M){doc.addPage();y=M}};
+  const text=(t,size,style,color,gap)=>{doc.setFont('helvetica',style||'normal');doc.setFontSize(size);doc.setTextColor(...(color||[40,30,55]));const lines=doc.splitTextToSize(T(t),CW);lines.forEach(l=>{need(size*1.35);doc.text(l,M,y+size);y+=size*1.35});y+=gap??6};
+  const bullets=(arr,size)=>arr.forEach(b=>{doc.setFont('helvetica','normal');doc.setFontSize(size);doc.setTextColor(60,50,75);const lines=doc.splitTextToSize(T(b),CW-14);lines.forEach((l,i)=>{need(size*1.35);if(!i)doc.text('•',M+2,y+size);doc.text(l,M+14,y+size);y+=size*1.35});y+=2});
+  const {p,points,extra}=planSections();
+  doc.setFillColor(...C);doc.rect(0,0,PW,6,'F');
+  text(plan.goal,22,'bold',C,2);text(plan.trail,10,'normal',[110,100,125],12);
+  text(p.headline,15,'bold',null,4);text('Realistic timeline: '+p.timeline_summary+'. '+p.eta+'.',11,'normal',[80,70,95],12);
+  const g=await graphPNG().catch(()=>null);
+  if(g){const h=CW*g.h/g.w;need(h+10);doc.addImage(g.jpg,'JPEG',M,y,CW,h);y+=h+14}
+  text('Your milestones',14,'bold',C,6);
+  points.forEach(pt=>{need(60);text(pt.head,10,'bold',C,1);text(pt.title,12,'bold',null,2);text(pt.expect,10.5,'normal',[60,50,75],3);if(pt.how.length){text('How you get here',10,'bold',null,1);bullets(pt.how,10)}if(pt.tip)text('Tip: '+pt.tip,9.5,'italic',[110,100,125],2);y+=8});
+  if(p.first_step_today){text('Your first step, today',14,'bold',C,4);text(p.first_step_today,11,'normal',null,10)}
+  extra.forEach(([h,arr])=>{if(!arr.length)return;need(40);text(h,14,'bold',C,4);bullets(arr,10.5);y+=6});
+  if(p.realism){need(40);text('Why this timeline',14,'bold',C,4);text(p.realism,10.5,'normal',[60,50,75],8)}
+  if(p.caution)text(p.caution,9,'italic',[120,110,130],6);
+  text('Made with Realistic Goal Planner on '+new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})+'. Plans are estimates, not medical or financial advice.',8.5,'normal',[140,130,150],0);
+  saveBlob(doc.output('blob'),slug(plan.goal)+'-plan.pdf');if(note)note.textContent='PDF downloaded.';
+ }catch(e){if(note)note.textContent='Couldn\'t create the PDF. Check your internet connection and try again.'}
+ btn.disabled=false;btn.textContent=old;
+}
+async function downloadDOCX(btn){
+ const note=$('#actNote'),old=btn.textContent;btn.disabled=true;btn.textContent='Preparing document…';
+ try{
+  await loadScript('https://cdn.jsdelivr.net/npm/docx@9.5.1/dist/index.iife.js');
+  const D=window.docx,{p,points,extra}=planSections();
+  const hex=lightColor('var(--c)').match(/\d+/g).slice(0,3).map(n=>(+n).toString(16).padStart(2,'0')).join('');
+  const P=(t,o)=>new D.Paragraph(Object.assign({spacing:{after:120}},o||{},{children:[new D.TextRun(Object.assign({text:String(t??''),font:'Calibri',size:22},(o&&o.run)||{}))]}));
+  const H=(t,lvl)=>new D.Paragraph({spacing:{before:240,after:120},children:[new D.TextRun({text:t,bold:true,color:hex,size:lvl===1?40:28,font:'Calibri'})]});
+  const B=t=>new D.Paragraph({bullet:{level:0},spacing:{after:60},children:[new D.TextRun({text:String(t),font:'Calibri',size:21})]});
+  const kids=[H(plan.goal,1),P(plan.trail,{run:{color:'7a6e8a',size:20}}),P(p.headline,{run:{bold:true,size:28}}),P('Realistic timeline: '+p.timeline_summary+'. '+p.eta+'.',{run:{color:'5a4e6a'}})];
+  const g=await graphPNG().catch(()=>null);
+  if(g){const bin=atob(g.data.split(',')[1]),arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);kids.push(new D.Paragraph({spacing:{after:200},children:[new D.ImageRun({type:'png',data:arr,transformation:{width:600,height:Math.round(600*g.h/g.w)}})]}))}
+  kids.push(H('Your milestones',2));
+  points.forEach(pt=>{kids.push(P(pt.head,{run:{bold:true,color:hex,size:20},spacing:{before:160,after:40}}),P(pt.title,{run:{bold:true,size:24}}),P(pt.expect));if(pt.how.length){kids.push(P('How you get here',{run:{bold:true,size:20},spacing:{after:40}}));pt.how.forEach(t=>kids.push(B(t)))}if(pt.tip)kids.push(P('Tip: '+pt.tip,{run:{italics:true,color:'7a6e8a',size:20}}))});
+  if(p.first_step_today)kids.push(H('Your first step, today',2),P(p.first_step_today));
+  extra.forEach(([h,arr])=>{if(arr.length){kids.push(H(h,2));arr.forEach(t=>kids.push(B(t)))}});
+  if(p.realism)kids.push(H('Why this timeline',2),P(p.realism));
+  if(p.caution)kids.push(P(p.caution,{run:{italics:true,color:'8a7e9a',size:18}}));
+  kids.push(P('Made with Realistic Goal Planner. Plans are estimates, not medical or financial advice.',{run:{color:'9a8eaa',size:16}}));
+  const doc=new D.Document({sections:[{properties:{page:{margin:{top:1000,bottom:1000,left:1000,right:1000}}},children:kids}]});
+  saveBlob(await D.Packer.toBlob(doc),slug(plan.goal)+'-plan.docx');if(note)note.textContent='Word document downloaded.';
+ }catch(e){if(note)note.textContent='Couldn\'t create the document. Check your internet connection and try again.'}
+ btn.disabled=false;btn.textContent=old;
+}
+
 function crumbs(){
- let h='<nav class="crumbs"><button data-act="home">Goals</button>';
+ let h='<nav class="crumbs"><button data-act="start">Goals</button>';
  path.forEach((k,i)=>{h+=' › <button data-act="crumb" data-i="'+(i+1)+'">'+esc(node(path.slice(0,i+1)).label)+'</button>'});
  return h+'</nav>';
 }
@@ -305,7 +665,7 @@ function planView(p,meta){
  h+='<div class="chips" role="group" aria-label="Plan points">'+p.points.map((x,i)=>'<button class="pchip" data-act="pt" data-i="'+i+'" aria-pressed="false"><b>'+(i+1)+'</b> Week '+esc(x.week)+' · '+esc(x.label)+'</button>').join('')+'</div><div id="detail"></div></div>';
  if(p.caution)h+='<p class="caution">'+esc(p.caution)+'</p>';
  h+='<div class="more"><h2 class="sec">Want more details?</h2><p class="muted">Open only what you need.</p><div class="mbtns">'+[['why','Why this timeline'],['week','My weekly routine'],['rules','Rules to stay on track'],['risks','What could slow me down'],['first','My first step today']].concat(sample?[['ask','Ask a question']]:[]).map(([k,t])=>'<button class="btn" data-act="more" data-k="'+k+'" aria-expanded="false">'+t+'</button>').join('')+'</div><div id="moreOut"></div></div>';
- h+='<div class="actions">'+(meta.saved?'':'<button class="btn main" data-act="save" id="saveBtn">Save this plan</button>')+'<button class="btn" data-act="copy">Copy plan as text</button>'+(meta.saved?'':'<button class="btn" data-act="edit">Change my answers</button>')+'<button class="btn" data-act="home">Plan another goal</button></div><p class="note" id="actNote"></p></div></section>';
+ h+='<div class="actions">'+(meta.saved?'':'<button class="btn main" data-act="save" id="saveBtn">Save this plan</button>')+'<button class="btn" data-act="pdf">Download PDF</button><button class="btn" data-act="docx">Download Word</button><button class="btn" data-act="copy">Copy as text</button>'+(meta.saved?'':'<button class="btn" data-act="edit">Change my answers</button>')+'<button class="btn" data-act="home">Plan another goal</button></div><p class="note" id="actNote"></p></div></section>';
  setTimeout(()=>{const s=$('#gsvg');if(!s)return;if(gro)gro.disconnect();gro=new ResizeObserver(drawGraph);gro.observe(s);drawGraph()},0);
  return h;
 }
@@ -328,7 +688,7 @@ function drawGraph(){
  let yt='';for(let i=0;i<=3;i++){const v=lo+padv+(hi-lo-2*padv)*i/3,yy=Y(v);yt+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+yy+'" y2="'+yy+'" class="gl"/><text x="'+(pl-8)+'" y="'+(yy+4)+'" text-anchor="end" class="ax">'+esc(fmtV(Math.round(v*10)/10,narrow?'':m.unit))+'</text>'}
  const ty=Y(+m.target);
  let html='<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--c)" stop-opacity=".28"/><stop offset="1" stop-color="var(--c)" stop-opacity="0"/></linearGradient></defs>'+yt+ticks+
- (isNaN(ty)?'':'<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+ty+'" y2="'+ty+'" class="tg"/><text x="'+(W-pr)+'" y="'+(ty-8)+'" text-anchor="end" class="tgt">Goal '+esc(fmtV(m.target,m.unit))+'</text>')+
+ (isNaN(ty)?'':'<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+ty+'" y2="'+ty+'" class="tg"/><text x="'+(pl+(narrow?40:70))+'" y="'+(ty-8<pt+10?ty+18:ty-8)+'" text-anchor="start" class="tgt">Goal '+esc(fmtV(m.target,m.unit))+'</text>')+
  '<path d="'+area+'" fill="url(#ga)"/><path d="'+d+'" fill="none" stroke="var(--c)" stroke-width="4" stroke-linecap="round"/>'+
  '<circle cx="'+X(0)+'" cy="'+Y(pts[0].value)+'" r="6" fill="var(--c)"/><text x="'+(X(0)+10)+'" y="'+(Y(pts[0].value)-12)+'" class="ax">You today</text>';
  p.points.forEach((x,i)=>{const cx=X(+x.week||0),cy=Y(+x.value),on=i===sel;
@@ -693,7 +1053,7 @@ async function makePlan(){
  if(!sample){
   let p=null;try{p=calcPlan()}catch(e){console.error(e);p=null}
   if(!p){$('#app').innerHTML=noClaude(prompt);return}
-  plan={plan:p,goal:ans.goal||leaf.label,cat:cat(),leaf:leaf.label,trail:trail(),created:Date.now(),qa:allF().map(q=>q.t+': '+(ans[q.k]??'(skipped)')).join('\n'),prompt};
+  plan={plan:p,goal:ans.goal||(leaf.label+(p.metric?': '+fmtV(p.metric.start,p.metric.unit)+' to '+fmtV(p.metric.target,p.metric.unit):'')),cat:cat(),leaf:leaf.label,trail:trail(),created:Date.now(),qa:allF().map(q=>q.t+': '+(ans[q.k]??'(skipped)')).join('\n'),prompt};
   $('#app').innerHTML=loading('Building your realistic plan');
   setTimeout(()=>{$('#app').innerHTML=planView(p,{trail:plan.trail});scrollTo(0,0)},900);
   return;
@@ -772,7 +1132,15 @@ function show(html){$('#app').innerHTML=html;scrollTo(0,0)}
 
 document.addEventListener('click',async e=>{
  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
- if(a==='home')show(home());
+ if(a==='home')show(landing());
+ else if(a==='start'){path=[];leaf=null;show(home())}
+ else if(a==='opencat'){path=[b.dataset.k];leaf=null;show(branch())}
+ else if(a==='scroll'||a==='howlink'){const go=()=>{const el=document.getElementById(b.dataset.v||'how');if(el)el.scrollIntoView({behavior:'smooth'})};if(!document.getElementById('how')){show(landing());setTimeout(go,60)}else go()}
+ else if(a==='slide'){const sl=$('#slider');if(sl)sl.scrollBy({left:(+b.dataset.v)*sl.clientWidth*0.86,behavior:'smooth'})}
+ else if(a==='delplan'){const i=+b.dataset.i;if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Tap again to remove';return}mine.splice(i,1);if(!(db&&uid))saveLocal(mine);updMine();show(mineView())}
+ else if(a==='demo'){demoSel=+b.dataset.i;demoRender()}
+ else if(a==='pdf')downloadPDF(b);
+ else if(a==='docx')downloadDOCX(b);
  else if(a==='open'){path.push(b.dataset.k);const n=node(path);if(n.kids)show(branch());else{show('');startLeaf(n)}}
  else if(a==='crumb'){path=path.slice(0,+b.dataset.i);leaf=null;show(path.length?(node(path).kids?branch():home()):home())}
  else if(a==='custom')show(customForm());
@@ -786,17 +1154,17 @@ document.addEventListener('click',async e=>{
  else if(a==='more')showMore(b.dataset.k,b);
  else if(a==='ask')ask();
  else if(a==='copyclaude'){const t=plan.prompt||('Please build me a realistic, personal plan with a week-by-week timeline.\nGoal: '+plan.goal+' ('+plan.trail+')\nMy answers:\n'+(plan.qa||''));try{await navigator.clipboard.writeText(t);$('#ccNote').textContent='Copied. Paste it into a new Claude chat.'}catch(err){$('#ccNote').textContent='Copy was blocked by your browser.'}}
- else if(a==='mine'){show(home());const m=$('#mine');if(m)m.scrollIntoView()}
+ else if(a==='mine'){show(mineView())}
  else if(a==='openplan'){const p=mine[+b.dataset.i];if(!p)return;path=[p.cat];plan=p;show(planView(p.plan,{trail:p.trail,saved:true}))}
  else if(a==='copy'||a==='copyprompt'){const t=a==='copy'?planText(plan):$('#pcopy').textContent;try{await navigator.clipboard.writeText(t);$('#actNote').textContent='Copied.'}catch(err){$('#actNote').textContent='Copy was blocked. Select the text and copy it yourself.'}}
  else if(a==='save'){
   if(!plan)return;b.disabled=true;b.textContent='Saving…';
-  if(!(db&&uid)){mine.unshift(plan);if(saveLocal(mine)){b.textContent='Saved on this device';$('#mineBtn').hidden=false}else{mine.shift();b.textContent='Couldn\'t save';b.disabled=false}return}
-  try{const ref=db.collection('data/users/'+uid).doc();await ref.set(JSON.parse(JSON.stringify(plan)));mine.unshift(plan);b.textContent='Saved';$('#mineBtn').hidden=false}
+  if(!(db&&uid)){mine.unshift(plan);if(saveLocal(mine)){b.textContent='Saved';updMine();$('#actNote').textContent='Saved on this device. Find it any time under My plans.'}else{mine.shift();b.textContent='Couldn\'t save';b.disabled=false}return}
+  try{const ref=db.collection('data/users/'+uid).doc();await ref.set(JSON.parse(JSON.stringify(plan)));mine.unshift(plan);b.textContent='Saved';updMine();$('#actNote').textContent='Saved. Find it any time under My plans.'}
   catch(err){b.textContent='Couldn\'t save';$('#actNote').textContent=err&&err.code==='invalid_argument'?'You can view plans here but not save them.':'Try again in a moment.';b.disabled=false}
  }
 });
-document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('g.pt');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showPoint(+g.dataset.i);return}if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.k&&e.target.tagName==='INPUT'){e.preventDefault();next()}});
+document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('g.pt');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(g.dataset.act==='demo'){demoSel=+g.dataset.i;demoRender()}else showPoint(+g.dataset.i);return}if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.k&&e.target.tagName==='INPUT'){e.preventDefault();next()}});
 
 
 /* ---------- Claude through your own Worker (used outside claude.ai) ---------- */
@@ -822,7 +1190,7 @@ const LOCAL_KEY='goal-planner-plans';
 const loadLocal=()=>{try{return JSON.parse(localStorage.getItem(LOCAL_KEY)||'[]')}catch(e){return []}};
 const saveLocal=list=>{try{localStorage.setItem(LOCAL_KEY,JSON.stringify(list.slice(0,30)));return true}catch(e){return false}};
 async function boot(){
- show(home());
+ show(landing());
  try{sample=await window.claude?.use?.('sample')}catch(e){sample=null}
  try{
   db=await window.claude?.use?.('db');const user=await window.claude?.use?.('user');
@@ -830,13 +1198,12 @@ async function boot(){
   if(db&&uid){
    const sn=await db.collection('data/users/'+uid).orderBy('created','desc').limit(30).get();
    mine=sn.docs.map(d=>JSON.parse(JSON.stringify(d.data()))).filter(p=>p&&p.plan);
-   $('#mineBtn').hidden=!mine.length;
-   if(!path.length&&!leaf)show(home());
+   updMine();
    const sb=$('#saveBtn');if(sb)sb.hidden=false;
   }
  }catch(e){}
  if(!sample&&API_URL)sample=apiSample();
- if(!(db&&uid)){mine=loadLocal();$('#mineBtn').hidden=!mine.length;if(!path.length&&!leaf)show(home())}
+ if(!(db&&uid)){mine=loadLocal();updMine()}
 }
 boot();
 }
